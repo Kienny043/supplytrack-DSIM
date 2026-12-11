@@ -5,6 +5,7 @@ These lists come from the code on the `week4` branch. They contain facts only; t
 ## Finished features (what works now)
 
 ### Accounts and access
+- A full-screen login page with the school branding (DLL seal and building photo) and a show-password button, merged from a groupmate's repository.
 - Login and logout with three roles (Administrator, Inventory Custodian, Faculty / Staff). Each role is sent to its own portal after login and has its own sidebar menu.
 - Permissions are checked on the backend (DRF permission classes), not only in the UI:
   - Faculty / Staff can view items, submit requests, and see only their own requests.
@@ -39,6 +40,7 @@ These lists come from the code on the `week4` branch. They contain facts only; t
 - **Send Supplies Request**:
   - The requester and department are filled in automatically, and the user adds several item rows.
   - Purpose and remarks are entered, then a review step comes before Submit.
+  - On the review step the requester draws an e-signature; Submit stays disabled until they sign. The signature is saved with the request (`requester_signature`, migration `0002`) and shown in the request details.
   - The generated request number (`REQ-YYYY-NNNN`) is shown after submitting.
 - **My Requests**: status tabs, the rejection reason, release information (date, released by, ID, both signatures), and a detail view.
 - **Request History**: finished requests (Released or Rejected).
@@ -77,6 +79,11 @@ These lists come from the code on the `week4` branch. They contain facts only; t
 - **Frontend automated tests**: none. Only the 4 backend tests exist.
 - **Deployment**: runs on localhost only, with `DEBUG = True`, SQLite, and the development `SECRET_KEY`. There is no production setup.
 
-## Known issue (not fixed: packaging-only week)
+## Known issues
 
 - Some fields that are meant to be narrow are drawn full-width: the quantity box on Send Supplies Request, and the category and status filters on Inventory Management (both seen in the screenshots). This is because the `.input` style in `frontend/src/index.css` overrides Tailwind width classes such as `w-24` and `w-auto`. It is cosmetic only; the forms still work.
+- The requester e-signature is required only in the browser. The API still accepts a new request without one, and no test covers it.
+- The login page loads its font from Google Fonts. Without internet it falls back to a system font.
+- The login page turns off page scrolling, so on a short browser window the bottom of the login card can be cut off.
+- The login page's "Username" and "Password" labels are not linked to their input boxes, so screen readers do not announce them.
+- The requester signature pad is cleared when the browser window is resized, but the signature already drawn is kept and still submitted.

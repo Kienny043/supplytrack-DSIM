@@ -84,6 +84,7 @@ class SupplyRequest(models.Model):
     request_date = models.DateTimeField(default=timezone.now)
     purpose = models.TextField()
     remarks = models.TextField(blank=True)
+    requester_signature = models.TextField(blank=True, help_text='Base64 PNG data URL of requester e-signature at submission time')
     status = models.CharField(max_length=40, choices=STATUS_CHOICES, default=PENDING)
     rejection_reason = models.TextField(blank=True)
 

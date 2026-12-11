@@ -6,7 +6,7 @@ const api = axios.create({ baseURL: API_URL })
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
-  if (token) config.headers.Authorization = `Token ${token}`
+  if (token && !config.url.includes('auth/login')) config.headers.Authorization = `Token ${token}`
   return config
 })
 

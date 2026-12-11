@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api, { errorMessage } from '../../api'
 import { useAuth } from '../../auth'
+import SignaturePad from '../../components/SignaturePad'
 import { Alert, availabilityLabel, Badge, Field, PageHeader } from '../../components/ui'
 
 const newRow = () => ({ key: Math.random(), item: '', quantity: 1 })
@@ -16,6 +17,7 @@ export default function NewRequest() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [created, setCreated] = useState(null)
+  const [signature, setSignature] = useState(null)
 
   useEffect(() => {
     api.get('/items/').then((r) => setItems(r.data))
@@ -37,12 +39,17 @@ export default function NewRequest() {
   }
 
   async function submit() {
+    if (!signature) {
+      setError('Please draw your e-signature before submitting.')
+      return
+    }
     setBusy(true)
     setError('')
     try {
       const { data } = await api.post('/requests/', {
         purpose,
         remarks,
+        requester_signature: signature,
         items: rows.map((r) => ({ item: Number(r.item), requested_quantity: Number(r.quantity) })),
       })
       setCreated(data)
@@ -58,6 +65,7 @@ export default function NewRequest() {
     setRows([newRow()])
     setPurpose('')
     setRemarks('')
+    setSignature(null)
     setCreated(null)
     setStep('edit')
   }
@@ -168,9 +176,23 @@ export default function NewRequest() {
             <div><div className="label">Purpose</div><div>{purpose}</div></div>
             <div><div className="label">Remarks</div><div>{remarks || '—'}</div></div>
           </div>
+          <div>
+            <div className="label mb-1">
+              Requester E-Signature <span className="text-red-500">*</span>
+            </div>
+            <p className="mb-2 text-xs text-slate-500">
+              By signing below you confirm that the information above is accurate and that you are requesting these supplies for official use.
+            </p>
+            <SignaturePad onChange={setSignature} />
+            {!signature && error && (
+              <p className="mt-1 text-xs text-red-500">Signature is required before submitting.</p>
+            )}
+          </div>
           <div className="flex justify-end gap-2">
-            <button className="btn-secondary" onClick={() => setStep('edit')}>← Back to edit</button>
-            <button className="btn-primary" disabled={busy} onClick={submit}>{busy ? 'Submitting…' : 'Submit Request'}</button>
+            <button className="btn-secondary" onClick={() => { setStep('edit'); setSignature(null) }}>← Back to edit</button>
+            <button className="btn-primary" disabled={busy || !signature} onClick={submit}>
+              {busy ? 'Submitting…' : 'Submit Request'}
+            </button>
           </div>
         </div>
       )}

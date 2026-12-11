@@ -49,8 +49,9 @@ def login(browser, username):
     context = browser.new_context(viewport=VIEWPORT)
     page = context.new_page()
     page.goto(f'{APP}/login')
-    page.get_by_label('Username').fill(username)
-    page.get_by_label('Password').fill(ACCOUNTS[username])
+    # The login page's labels are not linked to their inputs, so find the inputs by placeholder.
+    page.get_by_placeholder('Enter your username').fill(username)
+    page.get_by_placeholder('Enter your password').fill(ACCOUNTS[username])
     page.get_by_role('button', name='Sign in').click()
     page.wait_for_url(lambda url: '/login' not in url)
     return context, page
@@ -82,7 +83,9 @@ def main():
         context = browser.new_context(viewport=VIEWPORT)
         page = context.new_page()
         page.goto(f'{APP}/login')
-        shot(page, '01_login', clip=crop(640, top=80))
+        page.get_by_placeholder('Enter your username').wait_for()
+        page.wait_for_timeout(1500)  # web font and background photo
+        shot(page, '01_login', clip=crop(540, top=120))
         context.close()
 
         print('Administrator')

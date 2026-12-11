@@ -15,6 +15,13 @@ export default function RequestDetail({ req, showStock = true }) {
         <div className="sm:col-span-3"><Info label="Purpose">{req.purpose}</Info></div>
       </div>
 
+      {req.requester_signature && (
+        <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
+          <div className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Requester E-Signature (at submission)</div>
+          <img src={req.requester_signature} alt="Requester e-signature" className="h-20 rounded border border-slate-200 bg-white" />
+        </div>
+      )}
+
       {req.status === 'Rejected' && (
         <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-800">
           <div className="font-semibold">Rejection reason</div>

@@ -116,8 +116,8 @@ class SupplyRequestSerializer(serializers.ModelSerializer):
     class Meta:
         model = SupplyRequest
         fields = ['id', 'request_no', 'requester', 'requester_name', 'requester_position', 'requester_email',
-                  'department', 'request_date', 'purpose', 'remarks', 'status', 'rejection_reason',
-                  'items', 'approvals', 'release']
+                  'department', 'request_date', 'purpose', 'remarks', 'requester_signature', 'status',
+                  'rejection_reason', 'items', 'approvals', 'release']
         read_only_fields = ['request_no', 'requester', 'department', 'request_date', 'status',
                             'rejection_reason']
 
