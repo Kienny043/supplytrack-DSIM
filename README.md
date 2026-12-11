@@ -8,14 +8,19 @@ This is a local prototype for managing departmental supplies. Faculty and staff 
 | Frontend | React 19 + Vite + Tailwind CSS 4, React Router, axios    | http://localhost:5173  |
 | DB view  | Django admin                                             | http://localhost:8000/admin/ |
 
+> **Quick start for non-developers:** see [README.txt](README.txt) (plain-text steps) and
+> [docs/User_Admin_Guide.pdf](docs/User_Admin_Guide.pdf) (how to use the system, with screenshots).
+
 ## Requirements
 
-- Python 3.11 or newer (tested on 3.13)
-- Node.js 20 or newer (tested on 24)
+- Python 3.10 or newer (tested on 3.13)
+- Node.js 20.19 or newer (tested on 24). Vite 8 does not run on Node 18.
+
+The commands below work in both Command Prompt and PowerShell.
 
 ## For teammates
 
-The repo doesn't include the venv, `node_modules`, or the database. Each person creates their own by following these steps. Replace `<repo-url>` with the GitHub URL of this repository.
+The repo doesn't include the venv, `node_modules`, or `backend/db.sqlite3`. Each person creates their own by following these steps (or copies the provided database, see below). Replace `<repo-url>` with the GitHub URL of this repository.
 
 **1. Clone the repo**
 
@@ -29,7 +34,7 @@ cd <repo-folder>
 ```powershell
 cd backend
 python -m venv venv
-.\venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate             # creates your own local db.sqlite3
 python manage.py seed                # adds the demo users, items, and requests
@@ -57,14 +62,14 @@ npm run dev
 
 **After you pull changes**, run `pip install -r requirements.txt`, `python manage.py migrate`, and `npm install` again in case dependencies or models changed. Each person's database is separate, so to get back to the starting demo data, run `python manage.py seed --reset`.
 
-## Setup (Windows, PowerShell), first time only
+## Setup (Windows), first time only
 
 Open **Terminal 1** in the project root:
 
 ```powershell
 cd backend
 python -m venv venv
-.\venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed
@@ -86,7 +91,7 @@ Then open http://localhost:5173.
 ```powershell
 # Terminal 1
 cd backend
-.\venv\Scripts\Activate.ps1
+venv\Scripts\activate
 python manage.py runserver 8000
 
 # Terminal 2
@@ -94,7 +99,26 @@ cd frontend
 npm run dev
 ```
 
-If you use Command Prompt (cmd.exe), activate the venv with `venv\Scripts\activate.bat` instead.
+To stop the servers, press Ctrl+C in both terminals.
+
+## Use the provided database instead of seeding
+
+`database/supplytrack.sqlite3` is a ready-made copy of the clean demo data, and `database/supplytrack.sql` is the same data as a plain SQL dump. To use it, run this from the repo root before `python manage.py migrate`, and skip `python manage.py seed`:
+
+```
+copy database\supplytrack.sqlite3 backend\db.sqlite3
+```
+
+To rebuild both files after changing the seed: `python manage.py seed --reset`, then `python scripts\export_database.py` from the repo root. Login tokens and sessions are left out of the exported copy.
+
+## "Port already in use"
+
+```
+netstat -ano | findstr :8000
+taskkill /PID <pid> /F
+```
+
+Use `:5173` for the frontend port.
 
 ## Demo accounts
 
@@ -180,4 +204,18 @@ frontend/
     components/           Layout (sidebar/topbar), UI kit, RequestDetail
     pages/manage/         admin/custodian portal
     pages/faculty/        faculty/staff portal
+database/                 provided demo database (supplytrack.sqlite3) and SQL dump (supplytrack.sql)
+docs/
+  User_Admin_Guide.pdf    2-page user & admin guide
+  guide_template.html     source of the guide (rendered to PDF by scripts/build_guide.py)
+  screenshots/            screenshots used in the guide
+  retrospective_notes.md  finished vs. cut features
+scripts/
+  export_database.py      copies backend/db.sqlite3 into database/ (+ SQL dump)
+  take_screenshots.py     Playwright: logs in as each role and saves docs/screenshots/
+  build_guide.py          Playwright: renders docs/guide_template.html to docs/User_Admin_Guide.pdf
+  make_zip.py             builds ../GroupX_Week4_Final.zip for submission
+README.txt                plain-text run instructions
 ```
+
+The two Playwright scripts are only for rebuilding the guide. They need `pip install playwright` and `python -m playwright install chromium`; the app itself does not.

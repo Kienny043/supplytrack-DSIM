@@ -5,7 +5,10 @@ __pycache__/
 *.pyc
 *.py[cod]
 db.sqlite3
+backend/db.sqlite3
 backend/media/
+# The handoff copy in database/ (supplytrack.sqlite3 / .sql) IS committed:
+!database/
 .env
 
 # Node / Vite

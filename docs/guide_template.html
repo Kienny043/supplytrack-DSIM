@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SupplyTrack - User &amp; Admin Guide</title>
+<!-- Source of docs/User_Admin_Guide.pdf. Rebuild with: python scripts/build_guide.py -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 8.6pt; line-height: 1.38; color: #1e293b;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm; padding: 11mm 12mm 9mm;
+    overflow: hidden; position: relative; page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2.5px solid #4f46e5; padding-bottom: 2.5mm; margin-bottom: 4mm;
+  }
+  header.top h1 { font-size: 16pt; margin: 0; color: #0f172a; }
+  header.top .sub { color: #64748b; font-size: 8.5pt; }
+  header.top .tag { font-size: 8pt; color: #4f46e5; font-weight: 600; text-align: right; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+  h2 {
+    font-size: 10.5pt; margin: 0 0 1.5mm; padding: 1.2mm 2.5mm; color: #fff; background: #4f46e5;
+    border-radius: 1.2mm;
+  }
+  h2.role-faculty { background: #0f766e; }
+  h2.role-custodian { background: #4f46e5; }
+  h2.role-admin { background: #334155; }
+  h3 { font-size: 9.2pt; margin: 2.6mm 0 0.8mm; color: #0f172a; }
+  p { margin: 0 0 1.4mm; }
+  ol, ul { margin: 0 0 1.4mm; padding-left: 4.6mm; }
+  li { margin-bottom: 0.5mm; }
+  b { color: #0f172a; }
+  .ui { font-weight: 600; color: #3730a3; }          /* names of buttons / menu items */
+  code { font-family: Consolas, "Courier New", monospace; font-size: 7.8pt; background: #f1f5f9; padding: 0 1mm; border-radius: 0.8mm; }
+  figure { margin: 1.2mm 0 2.4mm; }
+  figure img { width: 100%; display: block; border: 1px solid #cbd5e1; border-radius: 1mm; }
+  figcaption { font-size: 7.2pt; color: #64748b; margin-top: 0.6mm; }
+  .box { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 1.2mm; padding: 2mm 2.6mm; margin-bottom: 2.4mm; }
+  .note { border-left: 3px solid #f59e0b; background: #fffbeb; padding: 1.4mm 2.4mm; margin: 1.6mm 0 2.4mm; border-radius: 0 1mm 1mm 0; }
+  table.acc { border-collapse: collapse; width: 100%; font-size: 7.8pt; margin-top: 1mm; }
+  table.acc th, table.acc td { border: 1px solid #e2e8f0; padding: 0.7mm 1.6mm; text-align: left; }
+  table.acc th { background: #f1f5f9; }
+  .badge { display: inline-block; padding: 0 1.6mm; border-radius: 3mm; font-size: 7.4pt; font-weight: 600; }
+  .g { background: #d1fae5; color: #065f46; } .a { background: #fef3c7; color: #92400e; }
+  .r { background: #fee2e2; color: #991b1b; } .bl { background: #dbeafe; color: #1e40af; }
+  .v { background: #ede9fe; color: #5b21b6; } .s { background: #e0f2fe; color: #075985; }
+  footer { position: absolute; bottom: 5mm; left: 12mm; right: 12mm; font-size: 7pt; color: #94a3b8;
+           display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <header class="top">
+    <div>
+      <h1>SupplyTrack: User &amp; Admin Guide</h1>
+      <div class="sub">Departmental Supply &amp; Inventory Manager: requesting, approving and releasing office supplies</div>
+    </div>
+    <div class="tag">Faculty / Staff · Inventory Custodian · Administrator</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Starting and stopping the system</h2>
+      <div class="box">
+        <ol>
+          <li>Open a Command Prompt in the <b>backend</b> folder and type:<br>
+            <code>venv\Scripts\activate</code> then <code>python manage.py runserver 8000</code></li>
+          <li>Open a second Command Prompt in the <b>frontend</b> folder and type <code>npm run dev</code></li>
+          <li>In your web browser, go to <b>http://localhost:5173</b> and log in.</li>
+          <li>To stop, press <b>Ctrl+C</b> in both Command Prompt windows.</li>
+        </ol>
+        <p style="margin:0">First-time installation steps are in <b>README.txt</b> in the project folder.</p>
+      </div>
+
+      <figure>
+        <img src="screenshots/01_login.png" alt="Login page">
+        <figcaption>Login page. Type your username and password, then click <span class="ui">Sign in</span>.</figcaption>
+      </figure>
+
+      <h3>Demo accounts</h3>
+      <table class="acc">
+        <tr><th>Role</th><th>Username</th><th>Password</th></tr>
+        <tr><td>Administrator</td><td>admin</td><td>admin123</td></tr>
+        <tr><td>Inventory Custodian</td><td>custodian</td><td>custodian123</td></tr>
+        <tr><td>Faculty / Staff</td><td>faculty1, faculty2</td><td>faculty123</td></tr>
+      </table>
+      <p style="margin-top:1.6mm">Each person sees only the menu for their own role. Click <span class="ui">Logout</span> at the bottom of the left menu when you are done.</p>
+
+      <h2 class="role-faculty" style="margin-top:3mm">Faculty / Staff: requesting supplies</h2>
+      <ol>
+        <li>Click <span class="ui">Available Supplies</span> to see what is in stock.
+          <span class="badge g">Available</span> <span class="badge a">Limited</span> <span class="badge r">Unavailable</span></li>
+        <li>Click <span class="ui">Send Supplies Request</span>. Your name and department are filled in for you.</li>
+        <li>Choose an item and type the quantity. Click <span class="ui">+ Add item row</span> for more items.</li>
+        <li>Type the <b>Purpose</b> (and Remarks if needed), then click <span class="ui">Review Request</span>.</li>
+        <li>Check the summary and click <span class="ui">Submit Request</span>. Write down the
+          <b>request number</b> shown (for example REQ-2026-0009).</li>
+      </ol>
+
+      <h3>What the request status colours mean</h3>
+      <ul>
+        <li><span class="badge a">Pending</span> Sent; waiting for the Supply Office.</li>
+        <li><span class="badge v">Under Review</span> The custodian is checking it.</li>
+        <li><span class="badge bl">Approved</span> / <span class="badge s">For Verification and Release</span>
+          Ready. Go to the Supply Office and <b>bring a valid ID</b>. You will sign on screen.</li>
+        <li><span class="badge r">Rejected</span> Not approved. The reason is shown in the request.</li>
+        <li><span class="badge g">Released</span> You have received the supplies.</li>
+      </ul>
+    </div>
+
+    <div>
+      <figure>
+        <img src="screenshots/08_send_request.png" alt="Send Supplies Request form">
+        <figcaption>Send Supplies Request: add one row per item, then type the purpose.</figcaption>
+      </figure>
+
+      <h3>Checking the status of your request</h3>
+      <p>Click <span class="ui">My Requests</span>. Use the tabs to filter, and click <span class="ui">View</span> to see the items,
+        quantities and release details. <span class="ui">Dashboard</span> shows your totals and recent activity, and
+        <span class="ui">Request History</span> lists finished requests.</p>
+      <figure>
+        <img src="screenshots/09_my_requests.png" alt="My Requests">
+        <figcaption>My Requests: the status of each request, the reason if it was rejected, and the release date.</figcaption>
+      </figure>
+      <div class="note">Sending or approving a request does <b>not</b> take items out of stock. Stock goes down only
+        when the supplies are actually handed over (released).</div>
+
+
+      <h2 class="role-admin" style="margin-top:3mm">Administrator: user accounts and roles</h2>
+      <ol>
+        <li>Open <span class="ui">User Management</span> (only the Administrator sees this menu).</li>
+        <li><span class="ui">+ Add User</span>: fill in username, name, department, position, password and <b>role</b>
+          (Administrator, Inventory Custodian or Faculty / Staff).</li>
+        <li><span class="ui">Edit</span> changes details or the role. Leave the password empty to keep it.</li>
+        <li><span class="ui">Deactivate</span> blocks a person from logging in without deleting their records; <span class="ui">Activate</span> undoes it.</li>
+      </ol>
+      <figure>
+        <img src="screenshots/02_admin_users.png" alt="User Management">
+        <figcaption>User Management: add, edit, deactivate users and set roles.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <footer><span>SupplyTrack: User &amp; Admin Guide</span><span>Page 1 of 2</span></footer>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="cols">
+    <div>
+      <h2 class="role-custodian">Inventory Custodian</h2>
+      <p>The <span class="ui">Dashboard</span> shows totals, low-stock and out-of-stock items, and requests waiting for action.
+        Click any card to open that list. (The Administrator can do everything the custodian can.)</p>
+      <figure>
+        <img src="screenshots/03_custodian_dashboard.png" alt="Custodian dashboard">
+        <figcaption>Custodian dashboard with summary cards and recent transactions.</figcaption>
+      </figure>
+
+      <h3>Adding and editing items</h3>
+      <ol>
+        <li>Open <span class="ui">Inventory Management</span>. Search, or filter by category or status.
+          <span class="badge g">In Stock</span> <span class="badge a">Low Stock</span> <span class="badge r">Out of Stock</span></li>
+        <li>Click <span class="ui">Add Item</span>, fill in code, name, category, unit, starting quantity and
+          <b>reorder level</b> (the item shows <i>Low Stock</i> at or below this number), then <span class="ui">Save</span>.</li>
+        <li>Click <span class="ui">Edit</span> to change details. Quantities cannot be typed over; use Stock In instead.</li>
+      </ol>
+      <figure>
+        <img src="screenshots/04_inventory.png" alt="Inventory Management">
+        <figcaption>Inventory Management with coloured status badges.</figcaption>
+      </figure>
+
+      <h3>Recording deliveries (Stock In)</h3>
+      <p>Click <span class="ui">Stock In</span>. Choose the item, type the quantity received, date, supplier and remarks,
+        then click <span class="ui">Record Stock In</span>. The stock goes up and the delivery is saved in
+        <span class="ui">Transaction History</span>. <span class="ui">Reorder Management</span> lists items that need buying.</p>
+      <figure>
+        <img src="screenshots/05_stock_in.png" alt="Stock In form">
+        <figcaption>Stock In form. The right panel shows the stock before and after.</figcaption>
+      </figure>
+    </div>
+
+    <div>
+      <h3 style="margin-top:0">Reviewing requests</h3>
+      <ol>
+        <li>Open <span class="ui">Supplies Requests</span> and the <span class="ui">Pending</span> tab. Click a request to open it.</li>
+        <li>Compare the requested quantity with the current stock, then click
+          <span class="ui">Mark Under Review</span>, <span class="ui">Approve</span> or <span class="ui">Reject</span>.</li>
+        <li>To reject, you <b>must type a reason</b>. The requester will see it.</li>
+      </ol>
+      <figure>
+        <img src="screenshots/06_request_opened.png" alt="Opened request">
+        <figcaption>An opened request, with the Approve and Reject buttons.</figcaption>
+      </figure>
+
+      <h3>Releasing supplies (ID check and signatures)</h3>
+      <ol>
+        <li>Open <span class="ui">Release Verification</span> and click the approved request.</li>
+        <li>Ask for an ID. Choose the <b>ID type</b>, type the <b>ID number</b>, and tick the box confirming the person matches the requester.</li>
+        <li>Check the <b>Release Qty</b> for each item. You can give less than requested, but not more than is in stock.</li>
+        <li>The requester signs in the left box and you sign in the right box (use <span class="ui">Clear</span> to redo).</li>
+        <li>When all five checklist items are green, click <span class="ui">Confirm Release</span>. Stock is reduced now and the request becomes <span class="badge g">Released</span>. This cannot be undone.</li>
+      </ol>
+      <figure>
+        <img src="screenshots/07_release_verification.png" alt="Release Verification">
+        <figcaption>Release Verification: ID check, quantities, both signatures and the checklist.</figcaption>
+      </figure>
+
+    </div>
+  </div>
+  <footer><span>SupplyTrack: User &amp; Admin Guide</span><span>Page 2 of 2</span></footer>
+</section>
+
+</body>
+</html>
